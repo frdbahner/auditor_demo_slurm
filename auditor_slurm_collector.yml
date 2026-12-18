@@ -1,0 +1,55 @@
+addr: "localhost"
+port: 8000
+record_prefix: "slurm"
+job_filter:
+  status:  # A list of acceptable job statuses
+    - "completed"
+sacct_frequency: 2 # in seconds
+sender_frequency: 1 # in seconds
+database_path: "/var/lib/auditor-slurm-collector/db.db"
+earliest_datetime: "2023-09-15T12:00:00+00:00"
+sites:
+  - name: "site_id_1"
+    only_if:
+      key: "Partition"
+      matches: "^part1$"
+  - name: "site_id_2"
+    only_if:
+      key: "Partition"
+      matches: "^part2$"
+meta:
+  - name: Comment
+    key: "Comment"
+    key_type: Json
+    key_allow_empty: true
+components:
+  - name: "Cores"
+    key: "NCPUS"
+    scores:
+      - name: "hepscore23"
+        value: 10
+        only_if:
+          key: "Partition"
+          matches: "^part1$"
+      - name: "hepscore23"
+        value: 12
+        only_if:
+          key: "Partition"
+          matches: "^part2$"
+  - name: "TotalCPU"
+    key: "TotalCPU"
+    key_type: Time
+    only_if:
+      key: "Partition"
+      matches: "^part1$"
+  - name: "UserCPU"
+    key: "UserCPU"
+    key_type: Time
+    only_if:
+      key: "Partition"
+      matches: "^part1$"
+  - name: "Memory"
+    key: "ReqMem"
+    key_type: IntegerMega
+tls_config:
+  use_tls: false

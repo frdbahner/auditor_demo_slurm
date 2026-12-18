@@ -1,0 +1,51 @@
+!Config
+plugin:
+  log_level: TRACE
+  time_json_path: /opt/auditor_apel_plugin/time.json
+  report_interval: 86400
+  message_type: summaries
+
+site:
+  publish_since: 2024-01-01 06:00:00+00:00
+  sites_to_report:
+    SITE_A: ["site_id_1"]
+
+messaging:
+  host: msg.argo.grnet.gr
+  port: 8443
+  client_cert: /opt/auditor_apel_plugin/cert.crt
+  client_key: /opt/auditor_apel_plugin/cert.key
+  project: accounting
+  topic: gLite-APEL
+  timeout: 10
+  retry: 3
+
+auditor:
+  ip: 127.0.0.1
+  port: 8000
+  timeout: 60
+  site_meta_field: site_id
+  use_tls: False
+
+summary_fields:
+  mandatory:
+    NormalisedWallDuration: !NormalisedField
+      score:
+        name: hepscore23
+        component_name: Cores
+    CpuDuration: !ComponentField
+      name: TotalCPU
+    NormalisedCpuDuration: !NormalisedField
+      base_value: !ComponentField
+        name: TotalCPU
+      score:
+        name: hepscore23
+        component_name: Cores
+    VO: !MetaField
+      name: group
+    SubmitHost: !MetaField
+      name: submithost
+    Infrastructure: !ConstantField
+      value: grid
+    Processors: !ComponentField
+      name: Cores

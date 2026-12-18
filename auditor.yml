@@ -1,0 +1,22 @@
+application:
+  addr:
+    - 0.0.0.0
+  port: 8000
+database:
+  host: "localhost"
+  port: 5432
+  username: "postgres"
+  password: "password"
+  database_name: "auditor"
+  require_ssl: false
+metrics:
+  database:
+    frequency: 30
+    metrics:
+      - RecordCount
+      - RecordCountPerSite
+      - RecordCountPerGroup
+      - RecordCountPerUser
+log_level: info
+tls_config:
+  use_tls: false
