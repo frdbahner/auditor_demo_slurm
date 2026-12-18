@@ -52,8 +52,8 @@ sudo chmod 755 /var/run/slurm /var/log/slurm
 sudo cp slurm.conf /etc/slurm/slurm.conf
 HOSTNAME=`hostname -s`
 IFS='.' read -r id  DOMAINNAME <<< `hostname -f`
-sudo sed -i 's/localhost/${HOSTNAME}/g' /etc/slurm/slurm.conf
-sudo sed -i 's/localdomain/${DOMAINNAME}/g' /etc/slurm/slurm.conf
+sudo sed -i "s/localhost/${HOSTNAME}/g" /etc/slurm/slurm.conf
+sudo sed -i "s/localdomain/${DOMAINNAME}/g" /etc/slurm/slurm.conf
 
 
 sudo dnf install munge munge-libs -y
