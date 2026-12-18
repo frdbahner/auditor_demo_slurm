@@ -18,7 +18,7 @@ dnf -y install auditor-${AUDITOR_VERSION} auditor_apel_plugin-${AUDITOR_VERSION}
 psql -h localhost -U postgres -d auditor -f /usr/share/auditor/migrations/20220322080444_create_accounting_table.sql
 psql -h localhost -U postgres -d auditor -f /usr/share/auditor/migrations/20240503141800_convert_meta_component_to_jsonb.sql
 
-sudo cp auditor.yml etc/auditor/auditor.yml
+sudo cp auditor.yml /etc/auditor/auditor.yml
 systemctl enable auditor.service
 systemctl start auditor.service
 systemctl status auditor.service
